@@ -93,9 +93,9 @@ details p{color:var(--muted);margin:.6rem 0 0}
   <h2>So kommst du rein</h2>
   <div class="ip">
     <div class="tabs"><button class="tab on" data-e="java">Java</button><button class="tab" data-e="bedrock">Bedrock</button></div>
-    <code id="ip">DEINE-SERVER-IP</code>
+    <code id="ip">Noch nicht verfügbar</code>
     <div id="port" style="color:var(--accent2)"></div>
-    <button class="btn" id="copy">IP kopieren</button>
+    <button class="btn" id="copy" disabled style="opacity:.5;cursor:not-allowed">IP kopieren</button>
     <p id="hint" style="color:var(--muted);margin:.8rem 0 0"></p>
   </div>
   <ol>
@@ -138,12 +138,12 @@ details p{color:var(--muted);margin:.6rem 0 0}
 
 <section id="support">
   <h2>Support</h2>
-  <details><summary>Wie komme ich als Bedrock-Spieler auf den Server?</summary><p>Fügen Sie in der Bedrock-Edition einen Server hinzu: gleiche IP wie bei Java, Port 19132 (bitte anpassen). Ihr Name bekommt eventuell ein Präfix.</p></details>
+  <details><summary>Wie komme ich als Bedrock-Spieler auf den Server?</summary><p>Sie fügen in der Bedrock-Edition unter „Server hinzufügen“ einen Server hinzu. Die Bedrock-Adresse und der Port werden zum Start bekannt gegeben. Ihr Name bekommt eventuell ein Präfix.</p></details>
   <details><summary>Brauche ich eine Whitelist?</summary><p>Ja, alle Spieler müssen auf die Whitelist. Dafür benötigen wir Ihren Ingame-Namen und die Angabe, ob Sie Java oder Bedrock spielen. Bitte erstellen Sie dazu ein Ticket im Discord.</p></details>
   <details><summary>Wann öffnet der Server?</summary><p>Geplant ist der 24. Dezember gegen 23 Uhr. Der Termin steht noch nicht endgültig fest, wir geben ihn im Discord bekannt.</p></details>
   <details><summary>Wie bekomme ich VIP?</summary><p>VIP wird durch Aufgaben freigeschaltet, zum Beispiel Spielzeit, Events, Aktivität im Discord, Quests oder Voten. Was VIP genau bietet, verraten wir erst zum Release.</p></details>
   <details><summary>Wie erreiche ich den Support?</summary><p>Ausschließlich per Ticket im Discord (#🎫-ticket-erstellen). Beschwerden können Sie per E-Mail einreichen (Adresse im Bereich Support). Telefonischer Support ist nicht möglich.</p></details>
-  <div class="card" style="margin:1rem 0"><h3>✉️ Beschwerde einreichen</h3><p>Möchten Sie sich beschweren, schreiben Sie uns bitte eine E-Mail. Nennen Sie darin Ihren Ingame-Namen, das Datum, eine kurze Beschreibung und möglichst Screenshots als Beweis. Teilen Sie bitte niemals Telefonnummern oder echte Namen.</p><p style="margin-top:.6rem"><a id="mail" href="mailto:DEINE-MAIL" style="color:var(--accent2)">DEINE-MAIL</a></p></div>
+  <div class="card" style="margin:1rem 0"><h3>✉️ Beschwerde einreichen</h3><p>Möchten Sie sich beschweren, schreiben Sie uns bitte eine E-Mail, sobald die Adresse verfügbar ist. Bis dahin nutzen Sie bitte ein Ticket im Discord. Nennen Sie dabei Ihren Ingame-Namen, das Datum, eine kurze Beschreibung und möglichst Screenshots als Beweis. Teilen Sie bitte niemals Telefonnummern oder echte Namen.</p><p style="margin-top:.6rem"><span id="mail" style="color:var(--muted)">Noch nicht verfügbar</span></p></div>
   <div id="chat">
     <strong>🤖 Frag unseren Nyxaris-Helfer</strong>
     <div id="log"></div>
@@ -178,8 +178,8 @@ document.getElementById('copy').addEventListener('click',function(){
   var tabs=document.querySelectorAll('.tab'),portEl=document.getElementById('port'),hintEl=document.getElementById('hint');
   function sel(e){
     tabs.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-e')===e)});
-    if(e==='java'){portEl.textContent='Port: Standard (25565), meist nicht nötig';hintEl.textContent='Trage die Adresse in der Java Edition unter „Server hinzufügen“ ein.'}
-    else{portEl.textContent='Port: 19132';hintEl.textContent='Trage in der Bedrock Edition unter „Server hinzufügen“ Adresse und Port getrennt ein. Dein Name kann ein Präfix bekommen.'}
+    if(e==='java'){portEl.textContent='';hintEl.textContent='Die Java-Adresse geben wir zum Start bekannt.'}
+    else{portEl.textContent='';hintEl.textContent='Die Bedrock-Adresse und den Port geben wir zum Start bekannt. Dein Name kann ein Präfix bekommen.'}
   }
   tabs.forEach(function(b){b.addEventListener('click',function(){sel(b.getAttribute('data-e'))})});
   sel('java');
